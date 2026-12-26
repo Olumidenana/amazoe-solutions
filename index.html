@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amazoe Solutions · Business Systems, Automation & Software Consultancy | Osogbo, Osun State</title>
-  <meta name="description" content="Amazoe Solutions is a premier business systems and software consultancy in Osogbo, Osun State, Nigeria. We engineer WhatsApp AI automations, custom software, algorithmic systems, and business workflows. Any solution. Any problem.">
-  <meta name="keywords" content="Amazoe Solutions, Software Developer Osogbo, Business Automation Osun State, WhatsApp AI Nigeria, Web Development Osogbo, IT Consultant Osun State">
+  <title>Amazoe Solutions · Web Systems, Automation &amp; Software Engineering</title>
+  <meta name="description" content="Amazoe Solutions is a remote-first software and business systems studio engineering conversion-focused websites, booking engines, automated workflows, and custom web applications for global clients.">
+  <meta name="keywords" content="Amazoe Solutions, Web Systems Engineering, Business Automation, Booking Engine Development, Custom Software Studio, Cloudflare Workers, Full-Stack Development">
   
   <!-- Open Graph / Meta for Social & Google -->
-  <meta property="og:title" content="Amazoe Solutions · Business Systems & Software Consultancy">
-  <meta property="og:description" content="Any solution. Any problem. High-performance software engineering, WhatsApp AI automation, and business systems in Osogbo, Osun State.">
+  <meta property="og:title" content="Amazoe Solutions · Web Systems, Automation &amp; Software Engineering">
+  <meta property="og:description" content="Remote-first engineering studio delivering production websites, booking engines, and automated client systems for businesses worldwide.">
   <meta property="og:image" content="amazoe-logo-banner.png">
   <meta property="og:type" content="website">
 
@@ -1021,6 +1021,60 @@
       100% { opacity: 0.5; transform: scale(0.9); }
     }
 
+    .case-studies-section {
+      padding: 72px 0;
+      background: #F4F8F6;
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .case-study-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(12, 51, 44, 0.04);
+    }
+    .case-study-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .case-study-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark-green);
+      line-height: 1.3;
+    }
+    .cs-block {
+      border-top: 1px solid var(--card-border);
+      padding-top: 10px;
+    }
+    .cs-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .cs-block p {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
     /* Responsive */
     @media (max-width: 840px) {
       .hero-title {
@@ -1044,14 +1098,14 @@
   <div class="top-bar">
     <div class="container top-bar-inner">
       <div class="top-bar-left">
-        <span class="top-pill">GOOGLE BUSINESS VERIFIED</span>
-        <span>📍 Osogbo, Osun State, Nigeria</span>
+        <span class="top-pill">REMOTE-FIRST STUDIO</span>
+        <span>Global Delivery · GMT+1 (UK / EU / US East Overlap)</span>
       </div>
       <div class="top-bar-right">
-        <a href="https://wa.me/2348149640122?text=Hello%20Amazoe%20Solutions,%20I%20found%20you%20on%20Google%20Business%20and%20would%20like%20to%20inquire%20about%20your%20services." target="_blank">
-          💬 WhatsApp: 0814 964 0122
+        <a href="https://wa.me/2348149640122?text=Hello%20Amazoe%20Solutions,%20I%20would%20like%20to%20discuss%20a%20project." target="_blank">
+          💬 WhatsApp: +234 814 964 0122
         </a>
-        <a href="tel:+2348149640122">📞 Call Us</a>
+        <a href="tel:+2348149640122">📞 Direct Line</a>
       </div>
     </div>
   </div>
@@ -1070,8 +1124,9 @@
       <nav>
         <ul class="nav-links">
           <li><a href="#services">Services</a></li>
-          <li><a href="#portfolio">Proof of Work</a></li>
-          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#portfolio">Live Systems</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#pricing">Engagement</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="https://github.com/Olumidenana" target="_blank" style="display:inline-flex; align-items:center; gap:5px; font-weight:700; color:var(--dark-green);"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a></li>
         </ul>
@@ -1087,33 +1142,32 @@
   <section class="hero">
     <div class="container hero-content">
       <div class="badge-location">
-        <span>📍 Osogbo, Osun State · Software & Business Automation</span>
+        <span>Systems Engineering · Automation · Production Web Apps</span>
       </div>
       <h1 class="hero-title">
-        Stop Losing Customers to <span>Delayed Replies</span> & <em>Inefficient Systems</em>.
+        We Engineer Reliable <span>Web Systems</span> &amp; <em>Automated Client Flows</em>.
       </h1>
       <p class="hero-desc">
-        Amazoe Solutions builds high-performance business automations, custom software, and AI workflows that streamline your operations, protect your time, and grow your revenue.
+        Amazoe Solutions builds fast, maintainable websites, booking engines, and custom operational software for service businesses and growing teams worldwide — backed by verifiable live builds and clean source code.
       </p>
 
       <div class="hero-actions">
-        <a href="https://wa.me/2348149640122?text=Hello%20Amazoe%20Solutions,%20I'm%20ready%20to%20upgrade%20my%20business%20systems.%20Let's%20talk!" target="_blank" class="btn-primary-wa">
-          <svg class="wa-icon-svg" viewBox="0 0 24 24" style="width:20px; height:20px; fill:#000000;"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.584 1.777.892 2.796.893 3.18 0 5.767-2.587 5.767-5.766.001-3.181-2.585-5.78-5.767-5.78zm3.394 8.211c-.144.405-.837.774-1.17.824-.312.045-.634.053-.996-.062-.259-.083-.591-.219-1.025-.407-1.848-.801-3.053-2.67-3.146-2.793-.092-.124-.752-.998-.752-1.906 0-.907.477-1.353.646-1.537.17-.183.371-.229.495-.229.124 0 .248.001.356.006.115.006.269-.044.421.323.158.381.54 1.319.587 1.415.047.096.079.208.016.333-.062.125-.094.204-.187.312-.093.109-.197.243-.281.326-.094.093-.193.195-.083.383.11.189.489.807 1.049 1.306.721.642 1.329.841 1.517.935.188.093.298.079.409-.048.11-.125.474-.551.6-.74.125-.188.251-.157.422-.094.171.063 1.085.511 1.272.605.187.094.312.141.358.219.047.078.047.453-.097.858z"/></svg>
-          Chat on WhatsApp Now
+        <a href="#case-studies" class="btn-secondary">
+          Read Case Studies →
         </a>
-        <a href="#portfolio" class="btn-secondary">
-          📂 View Proof of Work
+        <a href="#portfolio" class="btn-call">
+          View Live Systems
         </a>
-        <a href="tel:+2348149640122" class="btn-call">
-          📞 0814 964 0122
+        <a href="https://wa.me/2348149640122?text=Hello%20Amazoe%20Solutions,%20I'd%20like%20to%20discuss%20a%20web%20system%20or%20automation%20project." target="_blank" class="btn-primary-wa">
+          Start a Conversation
         </a>
       </div>
 
       <div class="trust-badges">
-        <div class="trust-item"><span class="icon">✔</span> Osogbo, Osun State Base</div>
-        <div class="trust-item"><span class="icon">✔</span> WhatsApp Automation Specialist</div>
-        <div class="trust-item"><span class="icon">✔</span> Production Software Verified</div>
-        <div class="trust-item"><span class="icon">✔</span> Zero Upstream Risk Bleed</div>
+        <div class="trust-item"><span class="icon">✔</span> Remote-First Global Delivery</div>
+        <div class="trust-item"><span class="icon">✔</span> Live Deployed Demos</div>
+        <div class="trust-item"><span class="icon">✔</span> Clean Maintainable Code</div>
+        <div class="trust-item"><span class="icon">✔</span> UK / EU / US Timezone Overlap</div>
       </div>
     </div>
   </section>
@@ -1544,6 +1598,87 @@
     </div>
   </section>
 
+  <!-- Engineering Case Studies -->
+  <section id="case-studies" class="case-studies-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">System Architecture &amp; Delivery</span>
+        <h2 class="section-title">Engineering Case Studies</h2>
+        <p class="section-desc">How we approach real operational bottlenecks — problem, system architecture, and verifiable technical outcome. Zero fabricated metrics.</p>
+      </div>
+
+      <div class="case-study-grid">
+        <div class="case-study-card">
+          <div class="case-study-num">Case Study 01 · Booking &amp; Verification</div>
+          <h3>Multi-Venue Cinema Booking &amp; QR Turnstile (Demo)</h3>
+          <div class="cs-block">
+            <div class="cs-label">Operational Problem</div>
+            <p>Multi-location venues lose bookings when customers cannot preview halls, reserve seats, or receive instant digital passes from their phone.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-label">What Was Built</div>
+            <p>Venue selector modal, visual auditorium seat-selection flow, payment gateway integration hooks, QR pass generation, and an offline-ready staff check-in console (`Alt+A`).</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-label">Verified Outcome</div>
+            <p>Deployed live on Cloudflare Workers with responsive mobile layout, zero server dependency for the front-end UI, and reusable architecture for any ticketed venue.</p>
+          </div>
+        </div>
+
+        <div class="case-study-card">
+          <div class="case-study-num">Case Study 02 · Real-Time Systems</div>
+          <h3>ICT Flux · Algorithmic Trading &amp; Risk Desk</h3>
+          <div class="cs-block">
+            <div class="cs-label">Operational Problem</div>
+            <p>Manual chart execution creates inconsistent risk sizing, emotional entries, and delayed tracking across dozens of concurrent instruments.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-label">What Was Built</div>
+            <p>Deterministic rules-first trading architecture combining Python async logic, MT5/MT4 bridge scripts, live WebSocket data feeds, and an interactive chart desk.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-label">Verified Outcome</div>
+            <p>Live web monitoring desk deployed on Cloudflare Workers alongside open, inspectable repository architecture on GitHub.</p>
+          </div>
+        </div>
+
+        <div class="case-study-card">
+          <div class="case-study-num">Case Study 03 · Commerce &amp; Dispatch</div>
+          <h3>Chopos · Mobile Ordering &amp; Dispatch Relay</h3>
+          <div class="cs-block">
+            <div class="cs-label">Operational Problem</div>
+            <p>Small food operators drop orders during peak hours when relying solely on unformatted DMs and manual bank-transfer checks.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-label">What Was Built</div>
+            <p>Fast mobile-first storefront with real-time cart state, structured order summaries, automated WhatsApp dispatch formatting, and payment-split hooks.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-label">Verified Outcome</div>
+            <p>Live production demo on Cloudflare Workers showing end-to-end order capture without forcing customers to download an app.</p>
+          </div>
+        </div>
+
+        <div class="case-study-card">
+          <div class="case-study-num">Case Study 04 · Guided Conversion</div>
+          <h3>GlowCraft · Diagnostic D2C Skincare Storefront</h3>
+          <div class="cs-block">
+            <div class="cs-label">Operational Problem</div>
+            <p>First-time skincare and clinic buyers hesitate when confronted with flat product grids and no guided recommendation flow.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-label">What Was Built</div>
+            <p>Editorial D2C storefront featuring a guided 60-second skin quiz, bundle recommendations, slide-out bag state, and clean checkout integration.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-label">Verified Outcome</div>
+            <p>Live verified storefront (`HTTP 200`) demonstrating clinical-grade visual polish suitable for UK/international skincare and aesthetics brands.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Pricing & Service Packages -->
   <section id="pricing" class="pricing-section">
     <div class="container">
@@ -1611,17 +1746,17 @@
   <section id="contact" class="local-section">
     <div class="container local-grid">
       <div class="local-info">
-        <h2>Find Us in <span>Osogbo</span>. Connect With Us Anywhere.</h2>
+        <h2>Work With <span>Amazoe Solutions</span>. Anywhere.</h2>
         <p>
-          Whether you are a business owner in Osun State looking to automate your daily customer conversations or an international client seeking quantitative software engineering, we are ready to build.
+          Whether you run a clinic, service business, or growing product team in the UK, Europe, North America, or globally, we scope and ship clean, dependable web systems remotely.
         </p>
 
         <ul class="business-details-list">
-          <li><strong>📍 Location:</strong> Osogbo, Osun State, Nigeria</li>
-          <li><strong>🕒 Working Hours:</strong> Mon – Sat: 8:00 AM – 7:00 PM (WAT)</li>
-          <li><strong>💬 WhatsApp:</strong> <a href="https://wa.me/2348149640122?text=Hello%20Amazoe%20Solutions,%20I'm%20reaching%20out%20via%20your%20website." target="_blank">0814 964 0122</a></li>
-          <li><strong>📞 Direct Phone:</strong> <a href="tel:+2348149640122">0814 964 0122</a></li>
-          <li><strong>⚡ Tagline:</strong> <em>"Any solution. Any problem."</em></li>
+          <li><strong>🌐 Delivery Model:</strong> Remote-First (UK, EU, North America &amp; Global)</li>
+          <li><strong>🕒 Working Hours:</strong> Mon – Sat · 8:00 AM – 7:00 PM (GMT+1 / UK Overlap)</li>
+          <li><strong>💬 WhatsApp:</strong> <a href="https://wa.me/2348149640122?text=Hello%20Amazoe%20Solutions,%20I'm%20reaching%20out%20via%20your%20website." target="_blank">+234 814 964 0122</a></li>
+          <li><strong>📞 Direct Line:</strong> <a href="tel:+2348149640122">+234 814 964 0122</a></li>
+          <li><strong>👤 Founder:</strong> <a href="https://olumide-portfolio.olumidenana.workers.dev" target="_blank">Olumide Adeyemi-Nana</a></li>
         </ul>
 
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -1642,7 +1777,7 @@
         <form id="waForm" onsubmit="handleInquiry(event)">
           <div class="form-group">
             <label for="clientName">Your Name / Business Name *</label>
-            <input type="text" id="clientName" class="form-control" placeholder="e.g. Adebayo / Luxe Salon Osogbo" required>
+            <input type="text" id="clientName" class="form-control" placeholder="e.g. Dr. Sarah Patel / Northside Clinic" required>
           </div>
 
           <div class="form-group">
@@ -1684,10 +1819,10 @@
 
         <div>
           <a href="https://wa.me/2348149640122?text=Hello%20Amazoe%20Solutions" target="_blank" style="color:var(--gold); font-weight:700; text-decoration:none;">
-            WhatsApp: 0814 964 0122
+            WhatsApp: +234 814 964 0122
           </a>
           <span style="margin: 0 10px; color:rgba(255,255,255,0.2);">|</span>
-          <span>Osogbo, Osun State, Nigeria</span>
+          <span>Remote-First · Global Delivery</span>
         </div>
       </div>
 
