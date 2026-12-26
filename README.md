@@ -26,9 +26,9 @@ It serves as the central digital proof of work for clients seeking:
   - Pre-configured WhatsApp deep links with tailored greetings for Google Business visitors.
 - **Proof of Work & Portfolio Showcase (10 Production Systems):**
   - **Cinema Booking & QR Turnstile (Demo):** Reusable cinema booking demo with background video trailer stream, 1-click audio toggle, Paystack transfer/USSD/card checkout, automated WhatsApp tickets, and offline-resilient QR turnstile scanner. ([Live Demo](https://ojaja-cinemas.olumidenana.workers.dev) · [GitHub](https://github.com/Olumidenana/ojaja-cinemas) · [Sample 2-Page Brief PDF](Ojaja_Cinemas_12_Hour_Upgrade_Brief.pdf))
-  - **ICT Flux Algorithmic Trading Desk:** Codified institutional trading engine executing ICT time-and-price models with MT5/Deriv WebSockets. ([Live Demo](https://ict-trader-8p1gs4svg-amazoe.vercel.app/) · [GitHub](https://github.com/Olumidenana/ict-trader) · [2-Page Brief PDF](Amazoe-Project-Overview.pdf))
+  - **ICT Flux Algorithmic Trading Desk:** Codified institutional trading engine executing ICT time-and-price models with MT5/Deriv WebSockets. ([Live Demo](https://ict-trader.olumidenana.workers.dev) · [GitHub](https://github.com/Olumidenana/ict-trader) · [2-Page Brief PDF](Amazoe-Project-Overview.pdf))
   - **School Portal OS (Demo):** Reusable academic and revenue management demo designed for private schools with automated Paystack invoicing and WhatsApp grade dispatch. ([Live Demo](https://school-portal-os.vercel.app) · [GitHub](https://github.com/Olumidenana/school-portal-os))
-  - **Chopos / Food Vendor Ordering Engine:** High-velocity food ordering platform tailored for Nigerian restaurant hubs and campus markets with automated WhatsApp rider dispatch relay. ([Live Demo](https://food-vendor-ordering.vercel.app) · [GitHub](https://github.com/Olumidenana/food-vendor-ordering))
+  - **Chopos / Food Vendor Ordering Engine:** High-velocity food ordering platform tailored for Nigerian restaurant hubs and campus markets with automated WhatsApp rider dispatch relay. ([Live Demo](https://chopos.olumidenana.workers.dev) · [GitHub](https://github.com/Olumidenana/food-vendor-ordering))
   - **Luxe Glow Skincare Store:** D2C luxury cosmetics storefront with interactive dermatological skin-type diagnostic quiz and direct Paystack checkout. ([Live Demo](https://skincare-brand-store.vercel.app) · [GitHub](https://github.com/Olumidenana/skincare-brand-store))
   - **Luxe Salon Booking Engine:** Real-time wellness studio booking engine with stylist seat allocator and calendar sync. ([Live Demo](https://beauty-salon-booking.vercel.app) · [GitHub](https://github.com/Olumidenana/beauty-salon-booking))
   - **Video Assembler SaaS:** Serverless cloud video assembling, stitching, and caption-burning microservice with zero execution timeouts. ([Live Demo](https://video-assembler-saas.vercel.app) · [GitHub](https://github.com/olumidenana/video-assembler-saas))
@@ -64,7 +64,7 @@ It serves as the central digital proof of work for clients seeking:
 When adding this website to your **Google Business Profile** (Google My Business):
 
 1. **Website Field:**
-   - Add your deployed URL (e.g. `https://amazoe.vercel.app` or your custom domain).
+   - Add your deployed URL (e.g. `https://amazoe-solutions.olumidenana.workers.dev` or your custom domain).
 2. **Appointment / Chat Link:**
    - Use the pre-filled direct WhatsApp link:
      ```
