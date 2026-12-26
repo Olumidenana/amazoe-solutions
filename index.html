@@ -560,6 +560,45 @@
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .footer-inner a:hover { color: var(--accent); }
 
+    .archive-controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+    .archive-search {
+      flex: 1; min-width: 220px;
+      border-radius: 10px;
+      background: rgba(14, 17, 20, 0.85);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 11px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      outline: none;
+    }
+    .archive-search:focus { border-color: var(--accent); }
+    .archive-table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(12, 14, 17, 0.82);
+      overflow-x: auto;
+    }
+    .archive-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    .archive-table th {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink-dim); padding: 14px 16px; border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .archive-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .archive-table tr:last-child td { border-bottom: none; }
+    .archive-table tr:hover td { background: rgba(255, 255, 255, 0.025); }
+    .arch-name { font-weight: 600; color: var(--ink); display: block; }
+    .arch-desc { font-size: 12px; color: var(--ink-muted); }
+    .arch-cat { font-family: var(--mono); font-size: 10.5px; color: var(--accent); white-space: nowrap; }
+    .arch-status {
+      font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid var(--line-strong); color: var(--ink-muted); white-space: nowrap;
+    }
+    .arch-status.live { color: var(--emerald); border-color: rgba(74, 222, 128, 0.4); }
+    .arch-actions { display: flex; gap: 12px; font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+    .arch-actions a.live-link { color: var(--accent); }
+    .arch-actions a:hover { color: var(--ink); }
     /* Reveal animation */
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal.in { opacity: 1; transform: translateY(0); }
@@ -616,6 +655,7 @@
       <ul class="nav-links">
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#systems">Systems</a></li>
+        <li><a href="#archive">Full Archive</a></li>
         <li><a href="#case-studies">Case Studies</a></li>
         <li><a href="#engagement">Engagement</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -952,6 +992,65 @@
   </section>
 
   <!-- Case Studies -->
+  <section id="archive" style="padding-top: 24px;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">02B / Complete Engineering Archive</div>
+          <h2 class="section-title">Every project in the portfolio.</h2>
+        </div>
+        <p class="section-note">Search or filter across all 26 public systems, tools, demos, and repositories. Every row links directly to verified live builds or source code.</p>
+      </div>
+
+      <div class="archive-controls reveal">
+        <input id="archiveSearch" class="archive-search" type="search" placeholder="Search projects (e.g. booking, python, ai, email, trading, salon)..." oninput="filterArchive()">
+        <span id="archiveCount" style="font-family:var(--mono); font-size:11px; color:var(--ink-muted); white-space:nowrap;">26 systems</span>
+      </div>
+
+      <div class="archive-table-wrap reveal">
+        <table class="archive-table" id="archiveTable">
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Domain</th>
+              <th>Status</th>
+              <th>Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="arch-name">Cinema Booking &amp; QR Turnstile (Demo)</span><span class="arch-desc">Multi-venue seat booking, checkout hooks &amp; offline QR check-in</span></td><td class="arch-cat">Booking / Venues</td><td><span class="arch-status live">LIVE DEMO</span></td><td class="arch-actions"><a class="live-link" href="https://ojaja-cinemas.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/ojaja-cinemas" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">GlowCraft / Luxe Glow Skincare</span><span class="arch-desc">Editorial D2C storefront with 60-second skin diagnostic quiz</span></td><td class="arch-cat">Commerce</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://skincare-brand-store.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/skincare-brand-store" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Luxe Salon Booking Engine</span><span class="arch-desc">Appointment scheduling, staff allocation &amp; Supabase/Sheets backend</span></td><td class="arch-cat">Booking</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://beauty-salon-booking-two.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/beauty-salon-booking" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Biz Booking Engine</span><span class="arch-desc">Reusable service-business appointment &amp; intake engine</span></td><td class="arch-cat">Booking</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://biz-booking-engine.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/biz-booking-engine" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Chopos · Direct Ordering OS</span><span class="arch-desc">Merchant ordering storefront, PIN handoff &amp; Google Sheets sync</span></td><td class="arch-cat">Commerce</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://chopos.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/chopos" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">ICT Flux · Trading Desk</span><span class="arch-desc">Rules-first Python trading engine with live WebSockets &amp; MT5 bridge</span></td><td class="arch-cat">Quantitative AI</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://ict-trader.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/ict-trader" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">ICT Flux Desk</span><span class="arch-desc">Charting &amp; monitoring interface for market structure models</span></td><td class="arch-cat">Quantitative AI</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://ict-flux-desk.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/ict-flux-desk" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">God's Eye</span><span class="arch-desc">Earth-observation &amp; market telemetry exploration interface</span></td><td class="arch-cat">Applied AI</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://gods-eye.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/gods-eye" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">God's Eye Core</span><span class="arch-desc">Core signal ingestion &amp; monitoring module</span></td><td class="arch-cat">Applied AI</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://gods-eye-core.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/gods-eye-core" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">God's Eye v3</span><span class="arch-desc">Next-iteration monitoring and visualization front-end</span></td><td class="arch-cat">Applied AI</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://gods-eye-v3.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/gods-eye-v3" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">CodeLingo</span><span class="arch-desc">Interactive coding practice platform for AI-assisted developers</span></td><td class="arch-cat">EdTech / AI</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://codelingo.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/codelingo" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">English Demo Simulator</span><span class="arch-desc">Interactive language simulation &amp; practice interface</span></td><td class="arch-cat">EdTech</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://english-demo-simulator.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/english-demo-simulator" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">VoxCAD</span><span class="arch-desc">Browser-based voxel/CAD workspace with interactive canvas</span></td><td class="arch-cat">Browser Tool</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://voxcad.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/voxcad" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Remote Job Hunter</span><span class="arch-desc">Role discovery, filtering &amp; application pipeline tracker</span></td><td class="arch-cat">Workflow SaaS</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://remote-job-hunter.olumidenana.workers.dev" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/remote-job-hunter" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">LEAN Sentinel</span><span class="arch-desc">Agent supervisor &amp; guardrail layer for QuantConnect LEAN</span></td><td class="arch-cat">Agent Systems</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://lean-sentinel.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/lean-sentinel" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Solvify Socratic Verifier</span><span class="arch-desc">Guided Socratic reasoning &amp; verification workflow</span></td><td class="arch-cat">Applied AI</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://solvify-socratic-verifier.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/solvify-socratic-verifier" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Editorial AI Engine</span><span class="arch-desc">Structured editorial &amp; content drafting pipeline</span></td><td class="arch-cat">Applied AI</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://editorial-ai-engine.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/editorial-ai-engine" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Aeon Telemetry</span><span class="arch-desc">Operational metrics &amp; event telemetry interface</span></td><td class="arch-cat">Infrastructure</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://aeon-telemetry.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/aeon-telemetry" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Clean Reply</span><span class="arch-desc">Email thread cleaning &amp; response formatting utility</span></td><td class="arch-cat">Email / Tooling</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://clean-reply.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/clean-reply" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Resend Doctor</span><span class="arch-desc">Transactional email diagnostics &amp; health checker</span></td><td class="arch-cat">Email / Tooling</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://resend-doctor.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/resend-doctor" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">Joie Cakes &amp; More</span><span class="arch-desc">React + Vite storefront &amp; ordering showcase</span></td><td class="arch-cat">Commerce</td><td><span class="arch-status live">LIVE</span></td><td class="arch-actions"><a class="live-link" href="https://joie-cakes-and-more.vercel.app" target="_blank">Open ↗</a><a href="https://github.com/Olumidenana/joie-cakes-and-more" target="_blank">Source</a></td></tr>
+            <tr><td><span class="arch-name">School Portal OS (Demo)</span><span class="arch-desc">Admissions, fee ledger, report cards &amp; parent notifications</span></td><td class="arch-cat">EdTech Demo</td><td><span class="arch-status">SOURCE</span></td><td class="arch-actions"><a href="https://github.com/Olumidenana/school-portal-os" target="_blank">Source ↗</a></td></tr>
+            <tr><td><span class="arch-name">AutoCare AI</span><span class="arch-desc">Python/FastAPI vehicle diagnostics &amp; care assistant</span></td><td class="arch-cat">Applied AI</td><td><span class="arch-status">SOURCE</span></td><td class="arch-actions"><a href="https://github.com/Olumidenana/autocare-ai" target="_blank">Source ↗</a></td></tr>
+            <tr><td><span class="arch-name">Mahro Empire</span><span class="arch-desc">React + Vite brand &amp; showcase experience</span></td><td class="arch-cat">Commerce</td><td><span class="arch-status">SOURCE</span></td><td class="arch-actions"><a href="https://github.com/Olumidenana/mahro-empire" target="_blank">Source ↗</a></td></tr>
+            <tr><td><span class="arch-name">Email Linter</span><span class="arch-desc">Pre-send email quality &amp; formatting validation utility</span></td><td class="arch-cat">Email / Tooling</td><td><span class="arch-status">SOURCE</span></td><td class="arch-actions"><a href="https://github.com/Olumidenana/email-linter" target="_blank">Source ↗</a></td></tr>
+            <tr><td><span class="arch-name">Resend Agent Kit</span><span class="arch-desc">Developer toolkit for agent-triggered email workflows</span></td><td class="arch-cat">Email / Tooling</td><td><span class="arch-status">SOURCE</span></td><td class="arch-actions"><a href="https://github.com/Olumidenana/resend-agent-kit" target="_blank">Source ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies -->
   <section id="case-studies">
     <div class="container">
       <div class="section-head reveal">
@@ -1195,6 +1294,20 @@
         draw();
       }
     })();
+
+    // Archive live search
+    function filterArchive() {
+      var q = (document.getElementById('archiveSearch').value || '').toLowerCase().trim();
+      var rows = document.querySelectorAll('#archiveTable tbody tr');
+      var shown = 0;
+      rows.forEach(function (row) {
+        var text = row.textContent.toLowerCase();
+        var match = !q || text.indexOf(q) !== -1;
+        row.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      document.getElementById('archiveCount').textContent = shown + (shown === 1 ? ' system' : ' systems');
+    }
 
     // Filter
     function filterWork(cat, btn) {
