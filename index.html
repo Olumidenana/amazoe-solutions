@@ -468,6 +468,41 @@
       flex-direction: column;
       gap: 14px;
     }
+    .portfolio-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: #0C332C;
+      margin-bottom: 2px;
+    }
+    .portfolio-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .portfolio-card:hover .portfolio-preview img {
+      transform: scale(1.03);
+    }
+    .preview-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(12, 51, 44, 0.88);
+      color: #6CC24A;
+      border: 1px solid rgba(108, 194, 74, 0.55);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+    }
     .portfolio-tag {
       font-size: 11px;
       font-weight: 800;
@@ -1155,7 +1190,7 @@
 
       <!-- Category Filter Pills -->
       <div class="portfolio-filter-row">
-        <button class="filter-btn active" onclick="filterPortfolio('all', this)">All Systems (10)</button>
+        <button class="filter-btn active" onclick="filterPortfolio('all', this)">All Systems (13)</button>
         <button class="filter-btn" onclick="filterPortfolio('hospitality', this)">Hospitality & Cinema</button>
         <button class="filter-btn" onclick="filterPortfolio('fintech', this)">FinTech & Trading</button>
         <button class="filter-btn" onclick="filterPortfolio('edtech', this)">EdTech & Portals</button>
@@ -1164,13 +1199,17 @@
       </div>
 
       <div class="portfolio-grid">
-        <!-- Project 1: Ojaja Cinemas -->
+        <!-- Project 1: Cinema Booking & QR Turnstile (Demo) -->
         <div class="portfolio-card" data-category="hospitality enterprise flagship">
-          <span class="portfolio-tag tag-flagship tag-hospitality">Enterprise Cinema & Hospitality</span>
-          <h3>Ojaja Cinemas · Luxury Booking & Turnstile Dispatch Engine</h3>
-          <p>High-conversion digital box office built for the premier cinema at Ife Grand Resort. Features Netflix-grade background video trailer streaming, 1-click Dolby audio toggle, visual auditorium seat reservations, multi-channel Nigerian payments (Transfer, USSD, Card), automated WhatsApp gate passes, and an offline-resilient turnstile QR scanner.</p>
+          <div class="portfolio-preview">
+            <img src="assets/previews/cinema-booking-demo.png" alt="Cinema Booking and QR Turnstile Demo homepage preview" loading="lazy">
+            <span class="preview-badge">● LIVE DEMO</span>
+          </div>
+          <span class="portfolio-tag tag-flagship tag-hospitality">Hospitality Demo · Live Build</span>
+          <h3>Cinema Booking &amp; QR Turnstile (Demo)</h3>
+          <p>Reusable digital box office demo built for cinema and entertainment venues. Features background video trailer streaming, 1-click audio toggle, visual auditorium seat reservations, multi-channel checkout (Transfer, USSD, Card), automated WhatsApp gate passes, and an offline-resilient turnstile QR scanner.</p>
           <div class="tech-pill-row">
-            <span class="tech-pill">Vercel Edge</span>
+            <span class="tech-pill">Cloudflare Workers</span>
             <span class="tech-pill">HTML5 Video Stream</span>
             <span class="tech-pill">Paystack Gateway</span>
             <span class="tech-pill">Tamper-Proof QR</span>
@@ -1178,11 +1217,11 @@
             <span class="tech-pill">Web Audio API</span>
           </div>
           <div class="portfolio-footer-actions">
-            <a href="Ojaja_Cinemas_12_Hour_Upgrade_Brief.pdf" download="Ojaja_Cinemas_12_Hour_Upgrade_Brief.pdf" class="btn-download-pdf">
-              📄 Download 2-Page PDF
+            <a href="Ojaja_Cinemas_12_Hour_Upgrade_Brief.pdf" download="Cinema_Booking_Upgrade_Brief_Demo.pdf" class="btn-download-pdf">
+              📄 Sample 2-Page Brief
             </a>
             <div class="portfolio-action-group">
-              <a href="https://ojaja-cinemas-omega.vercel.app/" target="_blank" class="btn-live-link">
+              <a href="https://ojaja-cinemas.olumidenana.workers.dev" target="_blank" class="btn-live-link">
                 🚀 Live Demo →
               </a>
               <a href="https://github.com/Olumidenana/ojaja-cinemas" target="_blank" class="btn-github-link">
@@ -1194,6 +1233,10 @@
 
         <!-- Project 2: ICT Flux -->
         <div class="portfolio-card" data-category="fintech flagship">
+          <div class="portfolio-preview">
+            <img src="assets/previews/ict-flux.png" alt="ICT Flux Algorithmic Trading Suite homepage preview" loading="lazy">
+            <span class="preview-badge">● LIVE</span>
+          </div>
           <span class="portfolio-tag tag-flagship">Flagship Financial System</span>
           <h3>ICT Flux · Algorithmic Trading Suite</h3>
           <p>A deterministic, rules-first algorithmic trading engine executing institutional ICT time-and-price market structure models across ~60 markets with hard mathematical risk floors, live WebSockets, and MT5/MT4 execution bridges.</p>
@@ -1209,7 +1252,7 @@
               📄 Download 2-Page PDF
             </a>
             <div class="portfolio-action-group">
-              <a href="https://ict-trader-8p1gs4svg-amazoe.vercel.app/" target="_blank" class="btn-live-link">
+              <a href="https://ict-trader.olumidenana.workers.dev" target="_blank" class="btn-live-link">
                 🚀 Live Demo →
               </a>
               <a href="https://github.com/Olumidenana/ict-trader" target="_blank" class="btn-github-link">
@@ -1219,11 +1262,11 @@
           </div>
         </div>
 
-        <!-- Project 3: School Portal OS -->
+        <!-- Project 3: School Portal OS (Demo) -->
         <div class="portfolio-card" data-category="edtech enterprise">
-          <span class="portfolio-tag tag-edtech">Institutional EdTech & OS</span>
-          <h3>School Portal OS · Academic & Revenue Engine</h3>
-          <p>Comprehensive web operating system for Nigerian private institutions: end-to-end student admissions, dynamic fee ledger with automated Paystack verification, cryptographic report card generator, and instant WhatsApp parent notifications.</p>
+          <span class="portfolio-tag tag-edtech">EdTech Demo · Concept Build</span>
+          <h3>School Portal OS · Education Management (Demo)</h3>
+          <p>Reusable web operating system demo designed for private schools: end-to-end student admissions, dynamic fee ledger with automated Paystack verification, structured report card generator, and instant WhatsApp parent notifications.</p>
           <div class="tech-pill-row">
             <span class="tech-pill">Next.js / TypeScript</span>
             <span class="tech-pill">Paystack Invoicing</span>
@@ -1232,13 +1275,10 @@
             <span class="tech-pill">Role-Based Access</span>
           </div>
           <div class="portfolio-footer-actions">
-            <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Active Nigerian School OS</span>
+            <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Reusable School Portal Demo</span>
             <div class="portfolio-action-group">
-              <a href="https://school-portal-os.vercel.app" target="_blank" class="btn-live-link">
-                🚀 Live Demo →
-              </a>
               <a href="https://github.com/Olumidenana/school-portal-os" target="_blank" class="btn-github-link">
-                GitHub ↗
+                View Source on GitHub ↗
               </a>
             </div>
           </div>
@@ -1246,6 +1286,10 @@
 
         <!-- Project 4: Chopos Food Vendor Ordering -->
         <div class="portfolio-card" data-category="commerce food">
+          <div class="portfolio-preview">
+            <img src="assets/previews/chopos.png" alt="Chopos Food Ordering and Logistics Relay homepage preview" loading="lazy">
+            <span class="preview-badge">● LIVE</span>
+          </div>
           <span class="portfolio-tag tag-commerce">QSR & Food Logistics</span>
           <h3>Chopos · Food Ordering & Logistics Relay</h3>
           <p>High-velocity food delivery platform tailored for Nigerian restaurant hubs and campus markets with zero-effort menu management, automated rider WhatsApp dispatch relay, and sub-10s mobile checkout with split merchant settlements.</p>
@@ -1258,10 +1302,10 @@
           <div class="portfolio-footer-actions">
             <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Sub-10s Mobile Ordering</span>
             <div class="portfolio-action-group">
-              <a href="https://food-vendor-ordering.vercel.app" target="_blank" class="btn-live-link">
+              <a href="https://chopos.olumidenana.workers.dev" target="_blank" class="btn-live-link">
                 🚀 Live Demo →
               </a>
-              <a href="https://github.com/Olumidenana/food-vendor-ordering" target="_blank" class="btn-github-link">
+              <a href="https://github.com/Olumidenana/chopos" target="_blank" class="btn-github-link">
                 GitHub ↗
               </a>
             </div>
@@ -1270,6 +1314,10 @@
 
         <!-- Project 5: Luxe Glow Skincare -->
         <div class="portfolio-card" data-category="commerce">
+          <div class="portfolio-preview">
+            <img src="assets/previews/luxe-glow.png" alt="Luxe Glow Skincare E-Commerce homepage preview" loading="lazy">
+            <span class="preview-badge">● LIVE</span>
+          </div>
           <span class="portfolio-tag tag-commerce">E-Commerce & Retail</span>
           <h3>Luxe Glow · Skincare E-Commerce & Diagnostic Flow</h3>
           <p>Premium direct-to-consumer digital storefront with interactive dermatological skin-type quiz, personalized product bundle recommendations, and seamless local currency checkout.</p>
@@ -1306,11 +1354,8 @@
           <div class="portfolio-footer-actions">
             <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Automated Scheduling</span>
             <div class="portfolio-action-group">
-              <a href="https://beauty-salon-booking.vercel.app" target="_blank" class="btn-live-link">
-                🚀 Live Demo →
-              </a>
               <a href="https://github.com/Olumidenana/beauty-salon-booking" target="_blank" class="btn-github-link">
-                GitHub ↗
+                View Source on GitHub ↗
               </a>
             </div>
           </div>
@@ -1330,11 +1375,8 @@
           <div class="portfolio-footer-actions">
             <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Serverless Media Worker</span>
             <div class="portfolio-action-group">
-              <a href="https://video-assembler-saas.vercel.app" target="_blank" class="btn-live-link">
-                🚀 Live Demo →
-              </a>
-              <a href="https://github.com/olumidenana/video-assembler-saas" target="_blank" class="btn-github-link">
-                GitHub ↗
+              <a href="https://github.com/Olumidenana/video-assembler-saas" target="_blank" class="btn-github-link">
+                View Source on GitHub ↗
               </a>
             </div>
           </div>
@@ -1354,11 +1396,8 @@
           <div class="portfolio-footer-actions">
             <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Interactive Web Graphics</span>
             <div class="portfolio-action-group">
-              <a href="https://toonforge-iptkuwed2-amazoe.vercel.app" target="_blank" class="btn-live-link">
-                🚀 Live Demo →
-              </a>
               <a href="https://github.com/Olumidenana/toonforge" target="_blank" class="btn-github-link">
-                GitHub ↗
+                View Source on GitHub ↗
               </a>
             </div>
           </div>
@@ -1378,11 +1417,8 @@
           <div class="portfolio-footer-actions">
             <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Campus Ticketing Engine</span>
             <div class="portfolio-action-group">
-              <a href="https://motion-oau.vercel.app" target="_blank" class="btn-live-link">
-                🚀 Live Demo →
-              </a>
               <a href="https://github.com/Olumidenana/motion-oau" target="_blank" class="btn-github-link">
-                GitHub ↗
+                View Source on GitHub ↗
               </a>
             </div>
           </div>
@@ -1406,6 +1442,87 @@
             </a>
           </div>
         </div>
+
+        <!-- Project 11: CodeLingo -->
+        <div class="portfolio-card" data-category="edtech saas">
+          <div class="portfolio-preview">
+            <img src="assets/previews/codelingo.png" alt="CodeLingo interactive coding platform homepage preview" loading="lazy">
+            <span class="preview-badge">● LIVE</span>
+          </div>
+          <span class="portfolio-tag tag-edtech">EdTech & Learning</span>
+          <h3>CodeLingo · Interactive Code Learning</h3>
+          <p>Structured, beginner-friendly coding practice platform deployed on Cloudflare Workers — designed for fast mobile and desktop learning sessions.</p>
+          <div class="tech-pill-row">
+            <span class="tech-pill">Cloudflare Workers</span>
+            <span class="tech-pill">Interactive UI</span>
+            <span class="tech-pill">Web Core</span>
+          </div>
+          <div class="portfolio-footer-actions">
+            <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Live Cloudflare App</span>
+            <div class="portfolio-action-group">
+              <a href="https://codelingo.olumidenana.workers.dev" target="_blank" class="btn-live-link">
+                🚀 Live Demo →
+              </a>
+              <a href="https://github.com/Olumidenana/codelingo" target="_blank" class="btn-github-link">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 12: VoxCAD -->
+        <div class="portfolio-card" data-category="saas cloud">
+          <div class="portfolio-preview">
+            <img src="assets/previews/voxcad.png" alt="VoxCAD browser design tool homepage preview" loading="lazy">
+            <span class="preview-badge">● LIVE</span>
+          </div>
+          <span class="portfolio-tag tag-saas">Browser Tool · WebGL</span>
+          <h3>VoxCAD · Browser-Based Design Studio</h3>
+          <p>Interactive voxel/CAD workspace running directly in the browser with zero installs — demonstrating high-responsiveness front-end engineering.</p>
+          <div class="tech-pill-row">
+            <span class="tech-pill">Cloudflare Workers</span>
+            <span class="tech-pill">HTML5 / JS ES6+</span>
+            <span class="tech-pill">Interactive Canvas</span>
+          </div>
+          <div class="portfolio-footer-actions">
+            <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Live Cloudflare App</span>
+            <div class="portfolio-action-group">
+              <a href="https://voxcad.olumidenana.workers.dev" target="_blank" class="btn-live-link">
+                🚀 Live Demo →
+              </a>
+              <a href="https://github.com/Olumidenana/voxcad" target="_blank" class="btn-github-link">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 13: Remote Job Hunter -->
+        <div class="portfolio-card" data-category="saas ops">
+          <div class="portfolio-preview">
+            <img src="assets/previews/remote-job-hunter.png" alt="Remote Job Hunter dashboard homepage preview" loading="lazy">
+            <span class="preview-badge">● LIVE</span>
+          </div>
+          <span class="portfolio-tag tag-ops">SaaS · Automation</span>
+          <h3>Remote Job Hunter · Lead & Opportunity Tracker</h3>
+          <p>Full-stack opportunity discovery and pipeline tracker built to aggregate, filter, and organize remote roles with clean workflow views.</p>
+          <div class="tech-pill-row">
+            <span class="tech-pill">TypeScript / Next.js</span>
+            <span class="tech-pill">Cloudflare Workers</span>
+            <span class="tech-pill">Pipeline UI</span>
+          </div>
+          <div class="portfolio-footer-actions">
+            <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Live Cloudflare App</span>
+            <div class="portfolio-action-group">
+              <a href="https://remote-job-hunter.olumidenana.workers.dev" target="_blank" class="btn-live-link">
+                🚀 Live Demo →
+              </a>
+              <a href="https://github.com/Olumidenana/remote-job-hunter" target="_blank" class="btn-github-link">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- GitHub Repositories Showcase Banner -->
@@ -1414,10 +1531,15 @@
           <h3>Explore Full Source Code & Architectures on GitHub</h3>
           <p>Every system engineered by Amazoe Solutions adheres to modern standards: clean modular architecture, full test coverage, robust error boundaries, and production-grade Nigerian payment integrations. Inspect our 17+ public and private repositories.</p>
         </div>
-        <a href="https://github.com/Olumidenana" target="_blank" class="btn-github-banner">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          Visit GitHub Profile (Olumidenana) →
-        </a>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="https://olumide-portfolio.olumidenana.workers.dev" target="_blank" class="btn-github-banner" style="background:#FFFFFF; color:var(--dark-green);">
+            Founder Portfolio (Olumide) →
+          </a>
+          <a href="https://github.com/Olumidenana" target="_blank" class="btn-github-banner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub Profile (Olumidenana) →
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -1570,7 +1692,7 @@
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 Amazoe Solutions. All rights reserved.</div>
+        <div>&copy; 2026 Amazoe Solutions · Founded by <a href="https://olumide-portfolio.olumidenana.workers.dev" target="_blank" style="color:var(--gold); text-decoration:none; font-weight:600;">Olumide Adeyemi-Nana</a>. All rights reserved.</div>
         <div>Engineered for high performance, business reliability, and maximum ROI.</div>
       </div>
     </div>
