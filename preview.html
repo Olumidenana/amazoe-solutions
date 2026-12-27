@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailored Concept Preview — Amazoe Solutions</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="amazoe-logo-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0C0E;
+      --card: #121518;
+      --ink: #F2F0EA;
+      --muted: #98A0A8;
+      --line: rgba(242, 240, 234, 0.11);
+      --accent: #D4B46A;
+      --emerald: #4ADE80;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    .banner {
+      background: rgba(212, 180, 106, 0.1);
+      border-bottom: 1px solid rgba(212, 180, 106, 0.28);
+      padding: 10px 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+    .banner-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .banner a { border-bottom: 1px solid rgba(212, 180, 106, 0.5); color: var(--ink); }
+
+    header { padding: 36px 0 28px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    h1 { font-family: var(--serif); font-size: clamp(30px, 4.5vw, 48px); font-weight: 400; line-height: 1.08; margin-bottom: 12px; }
+    .sub { color: var(--muted); max-width: 680px; font-size: 15px; }
+    .meta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .pill {
+      font-family: var(--mono); font-size: 10.5px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.03); color: var(--muted);
+    }
+    .pill.strong { color: var(--emerald); border-color: rgba(74, 222, 128, 0.35); }
+
+    .switcher { display: flex; gap: 8px; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .sw-btn {
+      font-family: var(--mono); font-size: 11px; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+    }
+    .sw-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
+
+    main { padding: 36px 0 64px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .panel-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .panel h2 { font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.2; }
+    .panel p { color: var(--muted); font-size: 13.5px; }
+
+    /* Interactive mock intake form */
+    .mock-form { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .mock-form label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .mock-form input, .mock-form select, .mock-form textarea {
+      width: 100%; border-radius: 8px; background: var(--bg); border: 1px solid var(--line);
+      color: var(--ink); padding: 9px 11px; font-family: var(--sans); font-size: 13px;
+    }
+    .mock-btn {
+      background: var(--ink); color: var(--bg); border: none; border-radius: 8px;
+      padding: 11px 14px; font-family: var(--mono); font-size: 11.5px; font-weight: 500; cursor: pointer;
+    }
+    .mock-btn:hover { background: var(--accent); }
+    .mock-ok {
+      display: none; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.08);
+      color: var(--emerald); font-size: 12.5px;
+    }
+
+    /* Internal workflow mock table */
+    .ops-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 4px; }
+    .ops-table th {
+      font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line);
+    }
+    .ops-table td { padding: 9px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .ops-table tr:last-child td { border-bottom: none; }
+    .badge {
+      font-family: var(--mono); font-size: 9.5px; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+    }
+    .badge.ok { color: var(--emerald); border-color: rgba(74, 222, 128, 0.4); }
+    .badge.warn { color: var(--accent); border-color: rgba(212, 180, 106, 0.45); }
+
+    .cta-box {
+      margin-top: 26px; border: 1px solid rgba(212, 180, 106, 0.35); border-radius: 14px;
+      padding: 26px; background: linear-gradient(180deg, rgba(212, 180, 106, 0.07) 0%, rgba(18, 21, 24, 0.9) 100%);
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .cta-box h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; margin-bottom: 4px; }
+    .cta-box p { color: var(--muted); font-size: 13.5px; }
+    .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cta-primary {
+      background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 8px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+    }
+    .cta-primary:hover { background: var(--accent); }
+    .cta-ghost {
+      border: 1px solid var(--line); padding: 11px 18px; border-radius: 8px;
+      font-family: var(--mono); font-size: 11.5px;
+    }
+    .cta-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="container banner-inner">
+      <span>CONCEPT PREVIEW · PREPARED BY AMAZOE SOLUTIONS</span>
+      <a href="https://amazoesolutions.co.uk">amazoesolutions.co.uk ↗</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="eyebrow" id="pLocation">UK Clinic Preview</div>
+      <h1 id="pName">Clinic Concept Preview</h1>
+      <p class="sub" id="pSubtitle">Interactive example showing both a friction-free patient intake flow and a lightweight internal tracking board — built around zero extra software headaches.</p>
+      <div class="meta-row" id="pPills"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="switcher" id="switcher" aria-label="Sample clinics"></div>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="grid">
+        <!-- Left: Patient-Facing Mock -->
+        <section class="panel">
+          <span class="panel-tag">01 · Patient-Facing Flow (Interactive Demo)</span>
+          <h2 id="pFormTitle">30-Second Request Flow</h2>
+          <p id="pFormDesc">Captures the exact details your clinic needs upfront so new patients never bounce waiting for a phone callback.</p>
+
+          <form class="mock-form" onsubmit="return handleMock(event)">
+            <div>
+              <label>Patient Name</label>
+              <input type="text" placeholder="e.g. Sarah Thompson" required>
+            </div>
+            <div>
+              <label>Preferred Contact</label>
+              <input type="text" placeholder="Phone or Email" required>
+            </div>
+            <div>
+              <label id="pSelectLabel">Reason for Visit</label>
+              <select id="pSelect"></select>
+            </div>
+            <div>
+              <label>Preferred Time Window</label>
+              <select>
+                <option>Morning (9:00 AM – 12:00 PM)</option>
+                <option>Afternoon (12:00 PM – 5:00 PM)</option>
+                <option>First Available Callback</option>
+              </select>
+            </div>
+            <button type="submit" class="mock-btn" id="pBtn">Preview Instant Request →</button>
+            <div class="mock-ok" id="mockOk"></div>
+          </form>
+        </section>
+
+        <!-- Right: Behind-the-Desk Internal Tool Mock -->
+        <section class="panel">
+          <span class="panel-tag">02 · Behind-the-Desk Workflow Sample</span>
+          <h2 id="pOpsTitle">Internal Tracking Board</h2>
+          <p id="pOpsDesc">Replaces scattered email threads and sticky notes with one clean sheet or dashboard your team checks in 10 seconds.</p>
+          <table class="ops-table">
+            <thead id="pOpsHead"></thead>
+            <tbody id="pOpsBody"></tbody>
+          </table>
+          <p style="font-size:12px; color:var(--accent); font-family:var(--mono); margin-top:auto;" id="pGapNote"></p>
+        </section>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h3 id="pCtaTitle">Want this tailored properly?</h3>
+          <p>Zero obligation. All builds can connect straight to your existing email, Google Sheets, or diary — nothing complicated to learn.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="cta-primary" href="https://cal.com/amazoe-solutions-lcopo2/15min" target="_blank">Book a 15-Min Chat →</a>
+          <a class="cta-ghost" href="mailto:hello@amazoesolutions.co.uk?subject=Tailored%20Clinic%20Preview">Reply by Email</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Illustrative concept demo prepared by <a href="https://amazoesolutions.co.uk" style="color:var(--accent);">Amazoe Solutions</a> · Not an active clinical booking system
+    </div>
+  </footer>
+
+  <script>
+    var CLINICS = {
+      'bath-podiatry': {
+        label: 'Bath Podiatry',
+        location: 'Bath, UK · Prepared for Lisa Whitehouse',
+        name: 'Bath Podiatry Clinic',
+        subtitle: 'A quiet, respectful upgrade concept for an HCPC-registered practice running since the late 1990s — pairing easier patient requests with a clean orthotic & diabetic-check tracker.',
+        pills: ['Est. Late 1990s', 'HCPC Registered', 'Sample Email: hello@bathpodiatryclinic.co.uk'],
+        formTitle: 'Simple Patient Request Flow',
+        formDesc: 'Replaces phone-tag and legacy btopenworld.com threads with one clean mobile request form routed straight to your inbox.',
+        selectLabel: 'Appointment Type',
+        options: ['Custom Orthotics / Gait Analysis', 'General Chiropody (Corns / Nails)', 'Diabetic Foot Care Check', 'Sports Injury Assessment'],
+        btn: 'Simulate Appointment Request →',
+        confirm: 'Demo only: this structured request lands straight in your branded inbox (e.g. hello@bathpodiatryclinic.co.uk) with zero manual sorting.',
+        opsTitle: 'Orthotic Lab & Recall Tracker',
+        opsDesc: 'Track custom orthotic orders and recurring diabetic foot checks in one glance instead of digging through emails.',
+        head: ['Patient', 'Item / Recall', 'Stage'],
+        rows: [
+          ['J. Bennett', 'Custom Orthotics', ['At Lab', 'warn']],
+          ['M. Clarke', 'Diabetic 6-Mo Check', ['Due Soon', 'warn']],
+          ['R. Davies', 'Gait Fitting', ['Booked', 'ok']]
+        ],
+        gapNote: 'Optional upgrade: migrate publicly listed btopenworld.com email to a matching clinic domain.'
+      },
+      'cosmetic-skin-laser': {
+        label: 'Cosmetic Skin & Laser',
+        location: 'Sheffield, UK · Prepared for Hilda McKinlay & Team',
+        name: 'Cosmetic Skin & Laser',
+        subtitle: 'Executive-level digital polish matching 20+ years of combined surgical and aesthetic nursing pedigree — without forcing patients through cluttered third-party booking apps.',
+        pills: ['20+ Yr Team', 'Nurse & Surgeon Triage', 'Host: White House Clinic'],
+        formTitle: 'Consultation Triage & Request',
+        formDesc: 'Cleanly routes skin/laser inquiries to the right specialist before the consultation — protecting clinical time.',
+        selectLabel: 'Interested Consultation',
+        options: ['Laser Skin / Rejuvenation (Nurse)', 'Mole Assessment / Removal', 'Specialist Plastic Surgery Consult', 'Unsure — Free Initial Guidance'],
+        btn: 'Simulate Consultation Request →',
+        confirm: 'Demo only: patient receives automatic prep guidance while your team sees a clean triage summary.',
+        opsTitle: 'Pre-Visit & Aftercare Flow',
+        opsDesc: 'Ensures every patient receives the right prep and post-treatment instructions automatically across practitioners.',
+        head: ['Patient', 'Route', 'Status'],
+        rows: [
+          ['E. Harper', 'Laser · Nurse Lead', ['Prep Sent', 'ok']],
+          ['T. Patel', 'Mole Check · Surgeon', ['Pending Review', 'warn']],
+          ['S. Green', 'Post-Laser Check-In', ['Day-3 Auto Msg', 'ok']]
+        ],
+        gapNote: 'Optional upgrade: replace publicly listed Hotmail address with a branded clinic inbox.'
+      },
+      'sandygate-physio': {
+        label: 'Sandygate Physio',
+        location: 'Sheffield, UK · Prepared for Michael Reddington & Team',
+        name: 'Sandygate Physiotherapy',
+        subtitle: 'A lightweight symptom-intake and scheme-filter flow built for a specialist spinal and lower-limb clinic — zero bloated SaaS to manage.',
+        pills: ['Spinal & MSK Specialists', 'Westfield Health Supported', 'Private Self-Pay'],
+        formTitle: '60-Second Pre-Visit Intake',
+        formDesc: 'Screens injury area and payment type (Self-Pay vs. Westfield Health) before the first appointment.',
+        selectLabel: 'Payment / Injury Area',
+        options: ['Spinal / Back Pain (Self-Pay)', 'Lower Limb / Sports Injury (Self-Pay)', 'Westfield Health Scheme Patient', 'Callback Request'],
+        btn: 'Simulate Intake Request →',
+        confirm: 'Demo only: Michael & Joanna receive a pre-screened injury summary before returning the call.',
+        opsTitle: 'Pre-Screened Queue',
+        opsDesc: 'Cuts first-10-minute admin questions so clinicians walk into every assessment already briefed.',
+        head: ['Patient', 'Focus / Scheme', 'Status'],
+        rows: [
+          ['D. Hughes', 'Lumbar · Self-Pay', ['Ready to Call', 'ok']],
+          ['L. Shaw', 'Knee · Westfield', ['Policy Noted', 'ok']],
+          ['A. Malik', 'Neck · Self-Pay', ['Awaiting Slot', 'warn']]
+        ],
+        gapNote: 'Optional upgrade: pair with a branded @sandygatephysiotherapy.com address.'
+      },
+      'harrogate-physio': {
+        label: 'Harrogate Physio',
+        location: 'Harrogate, UK · Prepared for Annelize & Emma',
+        name: 'Harrogate Physiotherapy Practice',
+        subtitle: 'Captures out-of-hours shoulder, hip, and sports-injury enquiries in 30 seconds while keeping full manual control over your clinic calendar.',
+        pills: ['5/5 Star Reviews', 'Hands-On Manual Therapy', 'Harrogate'],
+        formTitle: 'Out-of-Hours Callback Request',
+        formDesc: 'Gives busy patients searching in the evening a 1-tap way to lock in a morning callback instead of clicking the next clinic.',
+        selectLabel: 'Primary Area',
+        options: ['Shoulder / Upper Limb Injury', 'Chronic Hip or Lower Back Pain', 'Sports Injury Rehabilitation', 'General Assessment'],
+        btn: 'Simulate Callback Request →',
+        confirm: 'Demo only: your front desk sees a morning callback queue ready at 9:00 AM — zero lost evening enquiries.',
+        opsTitle: 'Morning Callback Queue',
+        opsDesc: 'Replaces missed voicemails with one tidy morning list sorted by urgency and preferred time.',
+        head: ['Enquiry', 'Injury', 'Preferred Call'],
+        rows: [
+          ['K. Foster', 'Shoulder Rehab', ['09:00 – 10:30', 'ok']],
+          ['P. Wright', 'Lower Back', ['12:30 – 13:30', 'warn']],
+          ['H. Turner', 'Running Knee', ['After 16:00', 'ok']]
+        ],
+        gapNote: 'No calendar migration required — integrates beside your existing phone & email flow.'
+      },
+      'ideal-physio': {
+        label: 'Ideal Physio',
+        location: 'Leeds, UK · Prepared for Lee Ormerod',
+        name: 'Ideal Physio',
+        subtitle: 'Built for busy Leeds city-centre professionals: a 1-tap picker for your free initial telephone consultation — sitting smoothly alongside your existing site.',
+        pills: ['5/5 Star Reviews', 'Park Square West', 'Free Initial Phone Consult'],
+        formTitle: 'Free 10-Min Physio Call Picker',
+        formDesc: 'Replaces general enquiry forms and phone tag with preferred call windows and a quick pain-area note.',
+        selectLabel: 'What Can We Help With?',
+        options: ['Back or Neck Pain', 'Sports Injury / Rehab', 'Headaches / Ergonomic Issue', '1-to-1 Clinical Pilates'],
+        btn: 'Simulate Free Call Request →',
+        confirm: 'Demo only: Lee receives the patient’s pain area and exact call window — ready to dial once, not chase 3 times.',
+        opsTitle: 'Free Consult → Patient Flow',
+        opsDesc: 'Simple pipeline tracking free telephone consults through to booked first assessments.',
+        head: ['Lead', 'Condition', 'Stage'],
+        rows: [
+          ['O. Reed', 'Back Pain', ['Call Today 13:00', 'warn']],
+          ['N. Brooks', 'Sports Injury', ['Booked Assessment', 'ok']],
+          ['C. Evans', 'Ergonomic Check', ['Follow-Up Sent', 'ok']]
+        ],
+        gapNote: 'Drops neatly onto your existing domain with zero Wix rebuild required unless you want one.'
+      }
+    };
+
+    var params = new URLSearchParams(window.location.search);
+    var activeKey = CLINICS[params.get('c')] ? params.get('c') : 'bath-podiatry';
+
+    function renderSwitcher() {
+      var sw = document.getElementById('switcher');
+      sw.innerHTML = '';
+      Object.keys(CLINICS).forEach(function (k) {
+        var b = document.createElement('button');
+        b.className = 'sw-btn' + (k === activeKey ? ' active' : '');
+        b.textContent = CLINICS[k].label;
+        b.onclick = function () {
+          activeKey = k;
+          history.replaceState(null, '', '?c=' + k);
+          renderClinic(k);
+        };
+        sw.appendChild(b);
+      });
+    }
+
+    function renderClinic(key) {
+      var c = CLINICS[key];
+      document.title = c.name + ' — Concept Preview · Amazoe Solutions';
+      document.getElementById('pLocation').textContent = c.location;
+      document.getElementById('pName').textContent = c.name;
+      document.getElementById('pSubtitle').textContent = c.subtitle;
+      document.getElementById('pFormTitle').textContent = c.formTitle;
+      document.getElementById('pFormDesc').textContent = c.formDesc;
+      document.getElementById('pSelectLabel').textContent = c.selectLabel;
+      document.getElementById('pBtn').textContent = c.btn;
+      document.getElementById('pOpsTitle').textContent = c.opsTitle;
+      document.getElementById('pOpsDesc').textContent = c.opsDesc;
+      document.getElementById('pGapNote').textContent = c.gapNote;
+      document.getElementById('pCtaTitle').textContent = 'Want this tailored properly for ' + c.name + '?';
+      document.getElementById('mockOk').style.display = 'none';
+
+      var pills = document.getElementById('pPills');
+      pills.innerHTML = c.pills.map(function (p, i) {
+        return '<span class="pill' + (i === 0 ? ' strong' : '') + '">' + p + '</span>';
+      }).join('');
+
+      var sel = document.getElementById('pSelect');
+      sel.innerHTML = c.options.map(function (o) { return '<option>' + o + '</option>'; }).join('');
+
+      document.getElementById('pOpsHead').innerHTML = '<tr>' + c.head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>';
+      document.getElementById('pOpsBody').innerHTML = c.rows.map(function (r) {
+        return '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td><span class="badge ' + r[2][1] + '">' + r[2][0] + '</span></td></tr>';
+      }).join('');
+
+      renderSwitcher();
+    }
+
+    function handleMock(e) {
+      e.preventDefault();
+      var box = document.getElementById('mockOk');
+      box.textContent = CLINICS[activeKey].confirm;
+      box.style.display = 'block';
+      return false;
+    }
+
+    renderClinic(activeKey);
+  </script>
+</body>
+</html>
