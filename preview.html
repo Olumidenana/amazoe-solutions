@@ -99,6 +99,23 @@
     .badge.ok { color: var(--emerald); border-color: rgba(74, 222, 128, 0.4); }
     .badge.warn { color: var(--accent); border-color: rgba(212, 180, 106, 0.45); }
 
+    .slot-week { margin-top: 4px; display: flex; flex-direction: column; gap: 8px; }
+    .slot-day { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .slot-day-name { font-family: var(--mono); font-size: 10.5px; color: var(--muted); min-width: 68px; }
+    .slot-list { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+    .slot-pill {
+      font-family: var(--mono); font-size: 10px; padding: 5px 9px; border-radius: 7px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+      transition: all 0.15s;
+    }
+    .slot-pill:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .slot-pill.selected { background: var(--accent); color: #0B0C0E; border-color: var(--accent); font-weight: 600; }
+    .slot-pill:disabled {
+      opacity: 0.42; text-decoration: line-through; cursor: not-allowed;
+      border-style: dashed; color: var(--muted);
+    }
+    .slot-legend { font-family: var(--mono); font-size: 9.5px; color: var(--muted); display: flex; gap: 12px; margin-top: 2px; }
+
     .cta-box {
       margin-top: 26px; border: 1px solid rgba(212, 180, 106, 0.35); border-radius: 14px;
       padding: 26px; background: linear-gradient(180deg, rgba(212, 180, 106, 0.07) 0%, rgba(18, 21, 24, 0.9) 100%);
@@ -167,12 +184,12 @@
               <select id="pSelect"></select>
             </div>
             <div>
-              <label>Preferred Time Window</label>
-              <select>
-                <option>Morning (9:00 AM – 12:00 PM)</option>
-                <option>Afternoon (12:00 PM – 5:00 PM)</option>
-                <option>First Available Callback</option>
-              </select>
+              <label>Pick a Preferred Slot (Live 7-Day View · No Double-Booking)</label>
+              <div class="slot-week" id="slotWeek"></div>
+              <div class="slot-legend">
+                <span>Strikethrough = Already Held</span>
+                <span style="color:var(--accent);">Click any open time</span>
+              </div>
             </div>
             <button type="submit" class="mock-btn" id="pBtn">Preview Instant Request →</button>
             <div class="mock-ok" id="mockOk"></div>
@@ -344,6 +361,37 @@
       });
     }
 
+    var selectedSlot = null;
+    var WEEK_SLOTS = [
+      { day: 'Mon', times: [{ t: '09:30', taken: true }, { t: '11:00', taken: false }, { t: '14:30', taken: true }] },
+      { day: 'Tue', times: [{ t: '10:00', taken: true }, { t: '13:00', taken: false }, { t: '16:00', taken: false }] },
+      { day: 'Wed', times: [{ t: '09:00', taken: false }, { t: '12:00', taken: true }, { t: '15:30', taken: false }] },
+      { day: 'Thu', times: [{ t: '10:30', taken: true }, { t: '13:30', taken: true }, { t: '16:00', taken: false }] },
+      { day: 'Fri', times: [{ t: '09:30', taken: false }, { t: '11:30', taken: false }, { t: '14:00', taken: true }] }
+    ];
+
+    function renderSlots() {
+      var wrap = document.getElementById('slotWeek');
+      if (!wrap) return;
+      selectedSlot = null;
+      wrap.innerHTML = WEEK_SLOTS.map(function (d) {
+        var btns = d.times.map(function (s) {
+          var label = d.day + ' ' + s.t;
+          if (s.taken) {
+            return '<button type="button" class="slot-pill" disabled title="Already held">' + s.t + ' · Taken</button>';
+          }
+          return '<button type="button" class="slot-pill" onclick="pickSlot(this, \'' + label + '\')">' + s.t + '</button>';
+        }).join('');
+        return '<div class="slot-day"><span class="slot-day-name">' + d.day + '</span><div class="slot-list">' + btns + '</div></div>';
+      }).join('');
+    }
+
+    function pickSlot(btn, label) {
+      document.querySelectorAll('.slot-pill').forEach(function (el) { el.classList.remove('selected'); });
+      btn.classList.add('selected');
+      selectedSlot = label;
+    }
+
     function renderClinic(key) {
       var c = CLINICS[key];
       document.title = c.name + ' — Concept Preview · Amazoe Solutions';
@@ -373,13 +421,19 @@
         return '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td><span class="badge ' + r[2][1] + '">' + r[2][0] + '</span></td></tr>';
       }).join('');
 
+      renderSlots();
       renderSwitcher();
     }
 
     function handleMock(e) {
       e.preventDefault();
       var box = document.getElementById('mockOk');
-      box.textContent = CLINICS[activeKey].confirm;
+      if (!selectedSlot) {
+        box.textContent = 'Pick any open time slot above (taken slots are already locked automatically).';
+        box.style.display = 'block';
+        return false;
+      }
+      box.textContent = 'Slot held (' + selectedSlot + '). ' + CLINICS[activeKey].confirm;
       box.style.display = 'block';
       return false;
     }
