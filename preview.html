@@ -85,11 +85,24 @@
     }
     .mock-form input:focus, .mock-form select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
     .mock-btn {
-      background: var(--brand); color: #FFFFFF; border: none; border-radius: 9px;
+      background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
       padding: 12px 16px; font-family: var(--sans); font-size: 13.5px; font-weight: 600; cursor: pointer;
-      transition: filter 0.2s, transform 0.15s;
+      transition: filter 0.18s, transform 0.12s, box-shadow 0.18s;
+      box-shadow: 0 4px 14px var(--brand-soft);
     }
-    .mock-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .mock-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .mock-btn:active { transform: scale(0.98); filter: brightness(0.96); }
+    .slot-pill:active:not(:disabled), .sw-btn:active { transform: scale(0.96); }
+    .snackbar {
+      position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 120px);
+      background: #111827; color: #FFFFFF; font-family: var(--sans); font-size: 13px;
+      padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.28); z-index: 999; max-width: min(92vw, 480px);
+      opacity: 0; pointer-events: none; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.25s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .snackbar.show { transform: translate(-50%, 0); opacity: 1; }
+    .snackbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
     .mock-ok {
       display: none; padding: 11px 13px; border-radius: 9px;
       border: 1px solid rgba(21, 128, 61, 0.3); background: var(--ok-soft);
@@ -241,6 +254,11 @@
     </div>
   </footer>
 
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite">
+    <span class="snackbar-dot"></span>
+    <span id="snackbarText"></span>
+  </div>
+
   <script>
     var CLINICS = {
       'bath-podiatry': {
@@ -357,6 +375,121 @@
           ['C. Evans', 'Ergonomic Check', ['Follow-Up Sent', 'ok']]
         ],
         gapNote: 'Drops neatly onto your existing domain with zero Wix rebuild required unless you want one.'
+      },
+      'rupert-cross': {
+        brand: '#9A4B31', brandSoft: 'rgba(154, 75, 49, 0.09)', brandBorder: 'rgba(154, 75, 49, 0.28)', bg: '#FAF6F4',
+        label: 'Rupert Cross',
+        location: 'St Philips, Bristol · Prepared for Rupert Cross',
+        name: 'Rupert Cross Osteopathy',
+        subtitle: 'A grounded, no-nonsense patient enquiry and follow-up flow matching 17 years of clinical experience and strong 5-star Google reviews.',
+        pills: ['17 Yrs Experience', 'GOsC Registered', 'Sample Email: hello@the-bristol-osteopath.co.uk'],
+        formTitle: 'Quick Injury & Slot Request',
+        formDesc: 'Replaces ad-hoc Gmail threads with structured injury context and preferred appointment times.',
+        selectLabel: 'Primary Issue',
+        options: ['Back Pain / Sciatica', 'Sports / Climbing Injury', 'Shoulder or Arm Pain', 'Follow-Up Assessment'],
+        btn: 'Simulate Slot Request →',
+        confirm: 'Demo only: structured injury note lands straight in your branded inbox with zero back-and-forth.',
+        opsTitle: 'Active Case Overview',
+        opsDesc: 'Track active injury cases and follow-up timing in one glance without inbox digging.',
+        head: ['Patient', 'Area', 'Next Step'],
+        rows: [
+          ['M. Evans', 'Lower Back', ['Follow-Up Due', 'warn']],
+          ['T. Brooks', 'Climbing Shoulder', ['Booked', 'ok']],
+          ['J. Patel', 'Sciatica Assessment', ['Ready to Call', 'ok']]
+        ],
+        gapNote: 'Optional upgrade: move public enquiries from Gmail to a matching clinic domain address.'
+      },
+      'marion-vey': {
+        brand: '#36537A', brandSoft: 'rgba(54, 83, 122, 0.09)', brandBorder: 'rgba(54, 83, 122, 0.28)', bg: '#F5F7FA',
+        label: 'Marion Vey',
+        location: 'Henleaze, Bristol · Prepared for Marion Vey',
+        name: 'Marion Vey Osteopathy',
+        subtitle: 'Clean, athletic, bilingual-ready (EN/FR) patient intake built for Henleaze locals, CrossFit, and Hyrox athletes.',
+        pills: ['10+ Yrs Experience', 'Bilingual EN / FR', 'CrossFit & Hyrox Focus'],
+        formTitle: 'Athlete & Patient Intake',
+        formDesc: 'Captures injury background and preferred language upfront before you step into clinic.',
+        selectLabel: 'Session Focus',
+        options: ['Sports Rehab (CrossFit / Hyrox)', 'Neck / Jaw / Postural Pain', 'General Osteopathy (EN)', 'Consultation en Français (FR)'],
+        btn: 'Simulate Intake Request →',
+        confirm: 'Demo only: Marion sees language preference, sport, and time slot in one tidy note.',
+        opsTitle: 'Athlete Rehab Pipeline',
+        opsDesc: 'Simple progress tracking for recurring rehab plans without heavy practice software.',
+        head: ['Client', 'Focus', 'Stage'],
+        rows: [
+          ['C. Laurent', 'Hyrox Knee · FR', ['Plan Active', 'ok']],
+          ['B. Harris', 'Jaw / Neck Pain', ['New Intake', 'warn']],
+          ['E. Morris', 'Shoulder Mobility', ['Re-Book Soon', 'warn']]
+        ],
+        gapNote: 'Optional upgrade: swap public Gmail for a clean branded @marionveyosteopathy.co.uk address.'
+      },
+      'emma-claire': {
+        brand: '#6B4C6A', brandSoft: 'rgba(107, 76, 106, 0.09)', brandBorder: 'rgba(107, 76, 106, 0.28)', bg: '#FAF6FA',
+        label: 'Emma Claire Physio',
+        location: 'York / Thirsk, UK · Prepared for Emma Claire',
+        name: 'Emma Claire Physiotherapy',
+        subtitle: 'A calm, discreet, trustworthy consultation request flow designed specifically for sensitive Women’s Health & Pelvic Floor enquiries.',
+        pills: ['Women’s Health Specialist', 'Pelvic Floor Care', 'York / Thirsk'],
+        formTitle: 'Discreet Consultation Request',
+        formDesc: 'Many pelvic-health patients hesitate to phone — a quiet, private 30-second request lowers that barrier gently.',
+        selectLabel: 'Enquiry Type',
+        options: ['Pelvic Floor Assessment', 'Postnatal Recovery Check', 'Callback (Private & Discreet)', 'General Enquiry'],
+        btn: 'Simulate Private Request →',
+        confirm: 'Demo only: sends a discreet, private request directly to your inbox with preferred callback time.',
+        opsTitle: 'Patient Care & Recall',
+        opsDesc: 'Keep postnatal follow-ups and gentle check-in reminders organized in one private view.',
+        head: ['Patient', 'Care Track', 'Status'],
+        rows: [
+          ['A. Wilson', 'Postnatal Check', ['Check-In Due', 'warn']],
+          ['R. Cooper', 'Pelvic Assessment', ['Confirmed', 'ok']],
+          ['K. Ali', 'Initial Callback', ['Requested', 'warn']]
+        ],
+        gapNote: 'Optional upgrade: pair with a dedicated clinic email instead of public Gmail.'
+      },
+      'physioleeds': {
+        brand: '#0F5266', brandSoft: 'rgba(15, 82, 102, 0.09)', brandBorder: 'rgba(15, 82, 102, 0.28)', bg: '#F4F8F9',
+        label: 'PhysioLeeds',
+        location: 'Crossgates, Leeds · Prepared for Simon Glover',
+        name: 'PhysioLeeds',
+        subtitle: 'Works right beside your existing online booking — adding a fast insured-patient pre-intake and authorisation tracker for your 5 major insurers.',
+        pills: ['BUPA · AXA · Aviva', 'Simplyhealth · Nuffield', '5/5 Star Reviews'],
+        formTitle: 'Insured-Patient Pre-Intake',
+        formDesc: 'Collects insurer name and pre-authorisation details upfront so you spend less time chasing emails.',
+        selectLabel: 'Insurer / Payment',
+        options: ['BUPA (Auth Code Ready)', 'AXA Health / PPP', 'Aviva / Simplyhealth / Nuffield', 'Private Self-Pay'],
+        btn: 'Simulate Insured Intake →',
+        confirm: 'Demo only: logs insurer policy details neatly beside your existing physioleeds.com booking.',
+        opsTitle: 'Insurance Auth Tracker',
+        opsDesc: 'Spots expiring session counts early (e.g. session 5 of 6) before claims stall.',
+        head: ['Patient', 'Insurer', 'Sessions'],
+        rows: [
+          ['G. Taylor', 'BUPA', ['5 / 6 · Renew', 'warn']],
+          ['S. Ahmed', 'AXA Health', ['2 / 8 · Active', 'ok']],
+          ['D. Price', 'Aviva', ['4 / 4 · Review', 'warn']]
+        ],
+        gapNote: 'Optional upgrade: replace publicly listed Hotmail address with a matching @physioleeds.com inbox.'
+      },
+      'greenway-osteopaths': {
+        brand: '#1F5F4B', brandSoft: 'rgba(31, 95, 75, 0.09)', brandBorder: 'rgba(31, 95, 75, 0.28)', bg: '#F4F9F6',
+        label: 'Greenway Osteopaths',
+        location: 'Southmead, Bristol · Prepared for Graeme Dodd',
+        name: 'Greenway Osteopaths',
+        subtitle: 'Sits cleanly alongside your existing MyOsteopathy booking — polishing trust for high-value £80 Shockwave Therapy enquiries.',
+        pills: ['22 Yrs Experience', 'Shockwave (ESWT)', 'Sample Email: hello@greenway-osteopaths.com'],
+        formTitle: 'Shockwave Suitability Check',
+        formDesc: 'Quick 30-second screen for persistent tendon issues (plantar fasciitis, tennis elbow) before booking.',
+        selectLabel: 'Condition',
+        options: ['Plantar Fasciitis (ESWT)', 'Tennis / Golfer’s Elbow', 'Achilles Tendon Pain', 'General Osteopathy'],
+        btn: 'Simulate Suitability Check →',
+        confirm: 'Demo only: pre-screens Shockwave suitability before routing into your existing MyOsteopathy link.',
+        opsTitle: 'Shockwave Course Tracker',
+        opsDesc: 'Tracks multi-session ESWT packages and outcomes clearly in one lightweight sheet.',
+        head: ['Patient', 'Protocol', 'Progress'],
+        rows: [
+          ['P. Grant', 'Plantar Fasciitis', ['Session 2 of 4', 'ok']],
+          ['L. Dean', 'Tennis Elbow', ['Follow-Up Due', 'warn']],
+          ['H. Ward', 'Achilles ESWT', ['Session 3 of 4', 'ok']]
+        ],
+        gapNote: 'Optional upgrade: hide personal Hotmail address behind a branded clinic inbox.'
       }
     };
 
@@ -447,16 +580,28 @@
       renderSwitcher();
     }
 
+    var toastTimer = null;
+    function showSnackbar(msg) {
+      var sb = document.getElementById('snackbar');
+      document.getElementById('snackbarText').textContent = msg;
+      sb.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { sb.classList.remove('show'); }, 4500);
+    }
+
     function handleMock(e) {
       e.preventDefault();
       var box = document.getElementById('mockOk');
       if (!selectedSlot) {
+        showSnackbar('Pick any open time slot above — dashed slots are already held.');
         box.textContent = 'Pick any open time slot above (taken slots are already locked automatically).';
         box.style.display = 'block';
         return false;
       }
-      box.textContent = 'Slot held (' + selectedSlot + '). ' + CLINICS[activeKey].confirm;
+      var msg = 'Slot held (' + selectedSlot + '). ' + CLINICS[activeKey].confirm;
+      box.textContent = msg;
       box.style.display = 'block';
+      showSnackbar('Slot held · ' + selectedSlot + ' — demo confirmed.');
       return false;
     }
 
